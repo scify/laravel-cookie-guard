@@ -1,0 +1,25 @@
+# Auto-merge for Dependabot pull requests.
+# The logic lives in scify/.github. Change inputs here, not the steps.
+# Guide:  https://github.com/scify/.github/blob/main/.github/workflows/README.md#dependabot-auto-merge
+#
+# Each commented-out input shows its default. Uncomment a line only to change it.
+# The "e.g." comment shows other accepted values.
+# To change an input, also uncomment the `with:` line.
+#
+# Before you add this file: turn on "Allow auto-merge" (Settings -> General), and
+# require the check "ci / CI" in the ruleset of main. With no required
+# check, auto-merge merges the pull request before CI runs.
+name: Dependabot Auto-Merge
+
+on:
+    pull_request:
+
+permissions:
+    contents: write
+    pull-requests: write
+
+jobs:
+    auto-merge:
+        uses: scify/.github/.github/workflows/dependabot-auto-merge.yml@v0.1
+        # with:
+        #   approve: false                                # e.g. true (the ruleset requires an approving review)
