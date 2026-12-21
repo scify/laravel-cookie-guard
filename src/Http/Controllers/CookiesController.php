@@ -22,7 +22,9 @@ class CookiesController extends Controller {
         $data = $request->validate($this->consentRules());
 
         foreach (config()->array('cookies_consent.required') as $category) {
-            $data[$category] = true;
+            if (is_string($category)) {
+                $data[$category] = true;
+            }
         }
 
         // get the message for the specific locale

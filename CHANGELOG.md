@@ -12,6 +12,7 @@ Development and CI changes only. The code (PHP, Blade, translations and the buil
 - CI: `run-tests.yml` is now `ci.yml`. The shared `scify/.github` security workflow checks secrets, dev tool configs, the Composer and npm hardening, and the npm audit.
 - Composer: development requires Composer 2.11, the audit fails on abandoned packages, and `minimum-stability` is `stable`.
 - npm: vite 8.4.2 (a critical advisory), eslint 10.17.0 and blade-formatter 1.44.6. Node.js 24 or 26 is required for development; Node.js 22 is no longer supported.
+- PHPStan: the save route marks only string entries of `cookies_consent.required` as accepted. The entries are category names, so nothing changes for a valid config. PHPStan 2.4 flagged the mixed array key. `phpstan.yml` now also runs on pull requests.
 - Docs: "Releasing a new version" in the README describes the release pull request.
 
 ## v5.1.1 - MIT license
