@@ -205,6 +205,12 @@ Override CSS variables in your app's stylesheet:
 4. **Cookie not persisting**: Verify the `XSRF-TOKEN` cookie is set (routes run in `web`) or the banner root renders `data-csrf-token`; re-publish the components if you published them before 5.1
 5. **Floating button hidden on mobile**: Check `hide_floating_button_on_mobile` config option
 
+## Changelog and Releases
+
+- Every change gets an entry under `## Unreleased` in `CHANGELOG.md`, in the same pull request. Say whether the apps must re-publish the assets.
+- Packagist reads the version from the git tag `vX.Y.Z`. `package.json` carries the same number; do not put the version anywhere else.
+- `main` accepts only pull requests with passing status checks. Releases follow "Releasing a new version" in `README.md`.
+
 ## Dependencies
 
 **PHP:** 8.2+

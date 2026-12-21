@@ -797,26 +797,48 @@ In order to run the styler, run :
 
 ### Releasing a new version
 
-After you have committed your changes, create a new git tag:
+Releases follow [Semantic Versioning](https://semver.org/): increase the **major** version for changes that break the
+apps that use the package, the **minor** version for new features and compatible changes, and the **patch** version
+for bug fixes only. Packagist reads the version from the git tag `vX.Y.Z`; `package.json` carries the same number.
+Every change gets an entry under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) in the pull request that makes it.
 
-```bash
-git tag -a vx.y.z -m "This is a nice tag name"
-```
+`main` accepts changes only through pull requests with passing status checks, so a release goes through a pull
+request. To release version `X.Y.Z` from an up-to-date `main`:
 
-(for the `x.y.z` version number, follow the [Semantic Versioning](https://semver.org/) guidelines).
+1. Create a branch, for example `git switch -c release/vX.Y.Z`. In `CHANGELOG.md`, rename `## Unreleased` to
+   `## vX.Y.Z - <short title>`. Start the section with one paragraph that says what kind of release it is, and whether
+   the apps must re-publish the assets (`php artisan vendor:publish --tag=cookies-consent-public --force`).
+2. If the release changes the JavaScript or the styles, run `npm run build` and commit the files in `public/`.
+3. Set the version. This updates `package.json` and `package-lock.json`, without a commit or a tag:
 
-Then, push the tag:
+   ```bash
+   npm version X.Y.Z --no-git-tag-version
+   ```
 
-```bash
-git push origin vx.y.z
-```
+4. Commit, push and open a pull request. Merge it when CI passes:
 
-Then, in the [GitHub Releases page](https://github.com/scify/laravel-cookie-guard/releases), create a new Release *
-*and correlate it with the tag that you just created.**
+   ```bash
+   git add CHANGELOG.md package.json package-lock.json public
+   git commit -m "Release vX.Y.Z"
+   git push -u origin release/vX.Y.Z
+   gh pr create --title "Release vX.Y.Z" --body "Release vX.Y.Z. See CHANGELOG.md."
+   ```
 
-That's it! Packagist will be updated automatically.
+5. Tag the merge commit on `main` and push the tag. Packagist picks up the tag automatically:
 
-Also, don't forget to update the `CHANGELOG.md` file with the new version name, release date, and release notes.
+   ```bash
+   git switch main && git pull --ff-only
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+6. Create the GitHub release, with the changelog section as the release notes:
+
+   ```bash
+   awk '/^## vX\.Y\.Z /{found=1; next} /^## /{found=0} found' CHANGELOG.md > release-notes.md
+   gh release create vX.Y.Z --title "vX.Y.Z - <short title>" --notes-file release-notes.md --verify-tag
+   rm release-notes.md
+   ```
 
 ## Credits
 

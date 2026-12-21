@@ -5,6 +5,15 @@ All notable changes to `laravel-cookie-guard` will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+Development and CI changes only. The code (PHP, Blade, translations and the built assets in `public/`) does not change.
+
+- CI: `run-tests.yml` is now `ci.yml`. The shared `scify/.github` security workflow checks secrets, dev tool configs, the Composer and npm hardening, and the npm audit.
+- Composer: development requires Composer 2.11, the audit fails on abandoned packages, and `minimum-stability` is `stable`.
+- npm: vite 8.4.2 (a critical advisory), eslint 10.17.0 and blade-formatter 1.44.6. Node.js 24 or 26 is required for development; Node.js 22 is no longer supported.
+- Docs: "Releasing a new version" in the README describes the release pull request.
+
 ## v5.1.1 - MIT license
 
 Patch release. The license changes to MIT: `LICENCE.md` ships with the package. The code (PHP, Blade, translations and the built assets in `public/`) does not change, so you do not need to re-publish anything. The other entries are development and CI changes.
