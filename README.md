@@ -9,7 +9,7 @@ The **last** Cookies Consent Plugin your **Laravel app** will ever need!
 <hr>
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/scify/laravel-cookie-guard.svg)](https://packagist.org/packages/scify/laravel-cookie-guard)
-[![Tests](https://img.shields.io/github/actions/workflow/status/scify/laravel-cookie-guard/run-tests.yml?branch=main&label=tests)](https://github.com/scify/laravel-cookie-guard/actions/workflows/run-tests.yml?query=branch%3Amain)
+[![Tests](https://img.shields.io/github/actions/workflow/status/scify/laravel-cookie-guard/ci.yml?branch=main&label=tests)](https://github.com/scify/laravel-cookie-guard/actions/workflows/ci.yml?query=branch%3Amain)
 [![codecov](https://codecov.io/gh/scify/laravel-cookie-guard/graph/badge.svg)](https://codecov.io/gh/scify/laravel-cookie-guard)
 [![PHP Version](https://img.shields.io/packagist/dependency-v/scify/laravel-cookie-guard/php)](composer.json)
 [![Total Downloads](https://img.shields.io/packagist/dt/scify/laravel-cookie-guard.svg)](https://packagist.org/packages/scify/laravel-cookie-guard)
