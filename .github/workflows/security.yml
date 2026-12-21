@@ -1,0 +1,38 @@
+# Security checks for a SciFY repository.
+# The logic lives in scify/.github. Change inputs here, not the steps.
+# Guide:  https://github.com/scify/.github/blob/main/.github/workflows/README.md#security
+#
+# Each commented-out input shows its default. Uncomment a line only to change it.
+# The "e.g." comment shows other accepted values.
+# To change an input, also uncomment the `with:` line.
+name: Security
+
+on:
+  pull_request:
+  # The weekly run finds new advisories and scans the full git history.
+  schedule:
+    - cron: '0 11 * * 1'
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    uses: scify/.github/.github/workflows/security.yml@13d84f2e990ebc04ba1aa1d2766643f4594054aa # v0.4.0
+    with:
+      # A library: no composer.lock, and ci.yml runs composer update.
+      composer-library: true
+    #   working-directory: .                          # e.g. frontend (the folder with package.json)
+    #   php-version: '8.4'                            # e.g. '8.3' (runs composer audit)
+    #   npm-audit-level: high                         # e.g. moderate, critical
+    #   npm-audit-omit-dev: false                     # true: audit only production dependencies
+    #   node-version-file: ''                         # e.g. .nvmrc (default: the .nvmrc in working-directory)
+    #   npm-min-release-age: '7'                      # e.g. '14' (days, 7 or more)
+    #   gitleaks-full-history: false                  # true: pull requests scan the full history too
+    #   strict-dev-configs: false                     # true: fail on suspicious commands in dev tool configs
+    #   allowed-dev-scripts: ''                       # e.g. .claude/hooks/*.sh (one glob per line)

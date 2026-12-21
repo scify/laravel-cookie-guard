@@ -1,6 +1,7 @@
 # Dependabot configuration for a Laravel package (Composer + npm + GitHub Actions).
 #
-# Strategy: security updates only.
+# Strategy: security updates only, except GitHub Actions (version updates, see
+# the github-actions block).
 #   - `open-pull-requests-limit: 0` disables scheduled version updates for each
 #     ecosystem. Security (advisory-driven) PRs are not subject to this limit.
 #   - Security PRs per ecosystem are grouped into a single PR.
@@ -67,11 +68,19 @@ updates:
       day: monday
       time: '06:00'
       timezone: Etc/UTC
-    open-pull-requests-limit: 0
+    # Version updates move the SHA pins of the shared workflows and actions to
+    # new releases, in one grouped PR. Without them the pins never move.
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     labels:
       - dependencies
       - github-actions
     groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - '*'
       github-actions-security:
         applies-to: security-updates
         patterns:

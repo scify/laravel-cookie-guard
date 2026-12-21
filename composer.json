@@ -24,6 +24,7 @@
         "illuminate/contracts": "^12.0|^13.0"
     },
     "require-dev": {
+        "composer": "^2.11",
         "driftingly/rector-laravel": "^2.1",
         "larastan/larastan": "^3.3",
         "laravel/pint": "^1.21",
@@ -70,6 +71,11 @@
         },
         "platform": {
           "php": "8.3.29"
+        },
+        "policy": {
+            "abandoned": {
+                "audit": "fail"
+            }
         }
     },
     "extra": {
@@ -82,6 +88,6 @@
             }
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }

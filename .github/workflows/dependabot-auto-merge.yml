@@ -20,6 +20,6 @@ permissions:
 
 jobs:
     auto-merge:
-        uses: scify/.github/.github/workflows/dependabot-auto-merge.yml@v0.1
+        uses: scify/.github/.github/workflows/dependabot-auto-merge.yml@13d84f2e990ebc04ba1aa1d2766643f4594054aa # v0.4.0
         # with:
         #   approve: false                                # e.g. true (the ruleset requires an approving review)
